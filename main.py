@@ -1,14 +1,20 @@
+import numpy as np
+import pandas as pd
+
 def main():
-    print("=" * 50)
-    print("DATA ANALYSIS RUNNING IN KUBERNETES")
-    print("=" * 50)
+    # read in the file
+    df = pd.read_csv('data/SeoulBikeData.csv', encoding='ISO-8859-1')
     
-    # Sample dataset
-    data = [23, 45, 12, 67, 34, 89, 56, 78, 91, 43]
-    
-    print(f"\nDataset: {data}")
-    print(f"Count: {len(data)}")
-    print(f"Min: {min(data)}, Max: {max(data)}")
+
+    #rename column for easy reading
+    oldnames = ['Rented Bike Count', 'Hour', 'Temperature(°C)', 'Humidity(%)', 'Wind speed (m/s)', 
+            'Visibility (10m)', 'Dew point temperature(°C)','Solar Radiation (MJ/m2)', 'Rainfall(mm)', 
+            'Snowfall (cm)', 'Seasons', 'Holiday']
+    newnames = ['bike_count','hour','temp','hum','wind_speed','visibility','dew_pt_temp',
+            'solar_rad','rainfall', 'snowfall', 'seasons', 'holiday']
+    df = df.rename(columns=dict(zip(oldnames, newnames)))
+
+    print(df.head())
 
 
 if __name__ == "__main__":
