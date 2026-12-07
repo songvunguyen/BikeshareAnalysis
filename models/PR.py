@@ -1,0 +1,61 @@
+import numpy as np
+import pandas as pd
+
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error
+
+from sklearn.linear_model import PoissonRegressor
+
+
+from sklearn.feature_selection import SelectKBest, chi2
+from sklearn.preprocessing import MinMaxScaler
+
+from sklearn.pipeline import Pipeline
+from sklearn.model_selection import RandomizedSearchCV
+from sklearn.metrics import classification_report, confusion_matrix, f1_score
+
+# set global random seed for reproduce results
+SEED = 42
+np.random.seed(SEED)
+
+# read in the cleaned data
+df = pd.read_csv('data/CleanedBikeData.csv')
+
+X = df.iloc[:, 1:]
+y = df.bike_count
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.30, stratify=y, random_state=SEED)
+
+
+
+# Create pipeline with param grid for RandomForest
+pipe = Pipeline([
+    ('Scaler', MinMaxScaler()),
+    ('SelectK', SelectKBest(chi2)),
+    ('PR', PoissonRegressor())
+])
+
+param_grid = {'SelectK__k': [2,4,6,8,10,12],   # try different values for PCA
+              'PR__alpha': [0.0001, 0.001, 0.01, 0.1, 1, 10],
+              'PR__max_iter': [100, 500, 1000, 2000]} 
+
+
+
+# Train random forest model
+model_grid = RandomizedSearchCV(pipe, param_distributions = param_grid, n_jobs=5, cv=5, n_iter=27, scoring='f1')
+model_grid.fit(X_train, y_train)
+
+
+# View best model and best score
+model_grid.best_score_
+model_grid.best_params_
+
+# View score
+predicted_y = model_grid.predict(X_test)
+mean_squared_error(y_test, predicted_y)
+
+print(pd.DataFrame(confusion_matrix(y_test, predicted_y)))
+print(classification_report(y_test, predicted_y))
+
+print("Test MSE:", mean_squared_error(y_test, predicted_y))
+print("F1 Score", f1_score(y_test, predicted_y))
