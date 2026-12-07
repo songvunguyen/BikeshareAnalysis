@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: sknxt5-rf-job
+spec:
+  completions: 3
+  parallelism: 2
+  template:
+    spec:
+      containers:
+      - name: pod-your-sknxt5-custom
+      image: gitlab-registry.nrp-nautilus.io/songvunguyen/bikeshareanalysis:latest
+      imagePullPolicy: IfNotPresent
+      command: ["/bin/sh", "-c"]
+      resources:
+        limits:
+          memory: 4Gi
+          cpu: 1
+        requests:
+          memory: 4Gi
+          cpu: 1
+        args:
+          - python -u models/RF.py > /data/rf.log 2>&1
+        volumeMounts:
+        - mountPath: /data
+          name: pod-storage
+      volumes:
+       - name: pod-storage               
+         persistentVolumeClaim:
+          claimName: sknxt5-pv    
+      restartPolicy: Never
+  backoffLimit: 3
