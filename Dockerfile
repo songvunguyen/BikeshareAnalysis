@@ -1,5 +1,5 @@
 # Start from a base image with Python already installed
-FROM python:3.11-slim
+FROM python:3.14-slim
 
 # Create and switch to a working directory inside the image
 WORKDIR /app
