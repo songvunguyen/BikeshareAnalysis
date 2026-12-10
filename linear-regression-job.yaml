@@ -9,7 +9,7 @@ spec:
   template:
     spec:
       containers:
-        - name: pod-sknxt5-LR
+        - name: pod-sknxt5-lr
           image: gitlab-registry.nrp-nautilus.io/songvunguyen/bikeshareanalysis:latest
           imagePullPolicy: IfNotPresent
           command: ["/bin/sh", "-c"]
