@@ -24,7 +24,7 @@ df = pd.read_csv('data/CleanedBikeData.csv')
 X = df.iloc[:, 1:]
 y = df.bike_count
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.30, stratify=y, random_state=SEED)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.30, random_state=SEED)
 
 
 
@@ -47,12 +47,11 @@ model_grid.fit(X_train, y_train)
 
 
 # View best model and best score
-model_grid.best_score_
-model_grid.best_params_
+print("Best model score: ", model_grid.best_score_)
+print("Best model params: ", model_grid.best_params_)
 
 # View score
 predicted_y = model_grid.predict(X_test)
-mean_squared_error(y_test, predicted_y)
 
 print(pd.DataFrame(confusion_matrix(y_test, predicted_y)))
 print(classification_report(y_test, predicted_y))
@@ -60,6 +59,3 @@ print(classification_report(y_test, predicted_y))
 print("Test MSE:", mean_squared_error(y_test, predicted_y))
 print("F1 Score", f1_score(y_test, predicted_y))
 
-
-# df.info()
-# print(y.head())

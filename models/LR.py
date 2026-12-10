@@ -24,11 +24,11 @@ df = pd.read_csv('data/CleanedBikeData.csv')
 X = df.iloc[:, 1:]
 y = df.bike_count
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.30, stratify=y, random_state=SEED)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.30, random_state=SEED)
 
 
 
-# Create pipeline with param grid for RandomForest
+# Create pipeline with param grid for Linear Regression
 pipe = Pipeline([
     ('Scaler', StandardScaler()),
     ('FA', FactorAnalysis()),
@@ -39,18 +39,17 @@ param_grid = {'FA__n_components': [2,4,6,8,10,12]}  # try different values for F
 
 
 
-# Train random forest model
+# Train linear regression model
 model_grid = RandomizedSearchCV(pipe, param_distributions = param_grid, n_jobs=5, cv=5, n_iter=27, scoring='f1')
 model_grid.fit(X_train, y_train)
 
 
 # View best model and best score
-model_grid.best_score_
-model_grid.best_params_
+print("Best model score: ", model_grid.best_score_)
+print("Best model params: ", model_grid.best_params_)
 
 # View score
 predicted_y = model_grid.predict(X_test)
-mean_squared_error(y_test, predicted_y)
 
 print(pd.DataFrame(confusion_matrix(y_test, predicted_y)))
 print(classification_report(y_test, predicted_y))
