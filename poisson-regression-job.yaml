@@ -3,7 +3,7 @@ kind: Job
 metadata:
   name: sknxt5-pr-job
 spec:
-  completions: 3
+  completions: 2
   parallelism: 2
   backoffLimit: 3
   template:
@@ -14,7 +14,7 @@ spec:
           imagePullPolicy: IfNotPresent
           command: ["/bin/sh", "-c"]
           args:
-            - python -u models/PR.py > /data/pr.log 2>&1
+            - python -u models/PR.py > /data/pr-$(hostname).log 2>&1
           resources:
             limits:
               memory: 4Gi
