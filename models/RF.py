@@ -36,7 +36,7 @@ pipe = Pipeline([
     ('RF', RandomForestRegressor(random_state=SEED)) 
 ])
 
-param_grid = {'PCA__n_components': [2,4,6,8,10,12],   # try different values for PCA
+param_grid = {'PCA__n_components': [2,4,6,8,10],   # try different values for PCA
               'RF__max_depth': [10,15,20,25,30],
               'RF__n_estimators': [100, 200, 300, 500]} 
 

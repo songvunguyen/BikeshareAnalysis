@@ -36,7 +36,7 @@ pipe = Pipeline([
     ('LR', LinearRegression())
 ])
 
-param_grid = {'FA__n_components': [2,4,6,8,10,12]}  # try different values for FA
+param_grid = {'FA__n_components': [2,4,6,8,10]}  # try different values for FA
 
 
 

@@ -36,7 +36,7 @@ pipe = Pipeline([
     ('PR', PoissonRegressor())
 ])
 
-param_grid = {'SelectK__k': [2,4,6,8,10,12],   # try different values for PCA
+param_grid = {'SelectK__k': [2,4,6,8,10],   # try different values for PCA
               'PR__alpha': [0.0001, 0.001, 0.01, 0.1, 1, 10],
               'PR__max_iter': [100, 500, 1000, 2000]} 
 
