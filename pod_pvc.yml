@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-pvc-sknxt5            
+spec:
+  containers:
+  - name: pod-pvc-sknxt5        
+    image: ubuntu:20.04
+    command: ["sh", "-c", "echo 'Im a new pod' && sleep infinity"]
+    resources:
+      limits:
+        memory: 12Gi
+        cpu: 2
+      requests:
+        memory: 10Gi
+        cpu: 2
+    volumeMounts:
+    - mountPath: /data
+      name: pod-storage               
+    - name: pod-storage               
+      persistentVolumeClaim:
+        claimName: sknxt5-pv
