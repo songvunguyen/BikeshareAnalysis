@@ -1,5 +1,7 @@
 import numpy as np
 import pandas as pd
+import os
+import joblib
 
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
@@ -43,6 +45,10 @@ param_grid = {'PCA__n_components': [2,4,6,8,10,12],   # try different values for
 # Train random forest model
 model_grid = RandomizedSearchCV(pipe, param_distributions = param_grid, n_jobs=1, cv=5, n_iter=11, scoring='neg_mean_squared_error')
 model_grid.fit(X_train, y_train)
+
+# Save best models from each pods to pvc
+pod_name = os.environ.get("HOSTNAME", "unknown")
+joblib.dump(model_grid.best_estimator_, f'/data/rf_model_{pod_name}.pkl')
 
 
 # View best model and best score

@@ -14,7 +14,7 @@ spec:
           imagePullPolicy: IfNotPresent
           command: ["/bin/sh", "-c"]
           args:
-            - python -u models/PR.py > /data/pr-$(hostname).log 2>&1
+            - python -u models/PR.py 
           resources:
             limits:
               memory: 4Gi
