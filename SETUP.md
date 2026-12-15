@@ -9,9 +9,9 @@
 
     Navigate to the project directory:
     ```bash 
-    cd project1
+    cd BikeshareAnalysis
     ```
-2. Create Python Virtual Enviroment
+2. Create a Python Virtual Enviroment
     
     Make sure to intall Python 3.14 if you don't have one
     ```bash 
@@ -22,7 +22,7 @@
     source .venv/bin/activate
     ```
 
-3. Install requirement Python package
+3. Install the requirement Python packages
     
     ```bash 
     pip install -r requirements.txt

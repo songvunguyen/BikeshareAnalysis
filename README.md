@@ -24,7 +24,7 @@ BikeshareAnalysis/
 │   ├── PR.py                            # Poisson regression Python script
 │   └── RF.py                            # Random Forest regression Python script
 │
-├── screenshots/                         # Proofs of execution
+├── screenshots/                         # Screenshots proof of execution
 │   ├── NguyenS_JobCreation.png
 │   ├── NguyenS_LinearRegressionLogs.png
 │   ├── NguyenS_PersistentStorage.png
