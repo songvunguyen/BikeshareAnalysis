@@ -1,4 +1,8 @@
-# Project Set Up Guide
+# Project Set Up Guide (Local)
+
+0. Prerequisites
+   - Install Python 3.14 with pip
+   - Install git
 
 1. Clone the Repository
 
@@ -13,7 +17,6 @@
     ```
 2. Create a Python Virtual Enviroment
     
-    Make sure to intall Python 3.14 if you don't have one
     ```bash 
     python3 -m venv .venv
     ```
@@ -29,6 +32,7 @@
     ```
 
 4. Data Prep and Cleaning
+    
     ```bash 
     python3 main.py
     ```

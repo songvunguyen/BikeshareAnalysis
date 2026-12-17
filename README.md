@@ -49,8 +49,8 @@ BikeshareAnalysis/
 ```
 
 ## Run Instruction
-[Setup Instructions on SETUP.md](SETUP.md)
+[Local setup directions SETUP.md](SETUP.md)
 
 ## Cloud Run Instruction
-[Cloud Setup Instructions on CLOUDSETUP.md](CLOUDSETUP.md)
+[Cloud setup directions CLOUDSETUP.md](CLOUDSETUP.md)
 

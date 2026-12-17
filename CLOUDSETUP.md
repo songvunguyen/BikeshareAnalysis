@@ -1,8 +1,11 @@
-1. Prerequisites
-   - Access to the Nautilus Kubernetes cluster.
-   - Acesss to the gp-engine-mizzou-dsa-cloud namespace
+# Project Set Up Guide (Cloud)
 
-2. Clone the Repository
+0. Prerequisites
+   - Access to the Nautilus Kubernetes cluster
+   - Acesss to the gp-engine-mizzou-dsa-cloud namespace
+   - Set gp-engine-mizzou-dsa-cloud as default namespace using kubectl config so you don't have to type it everytime
+
+1. Clone the Repository
 
     Open the Nautilus terminal and enter command
     ```bash 
@@ -13,7 +16,7 @@
     ```bash 
     cd BikeshareAnalysis
     ```
-3. Apply Machine Learning jobs, where it will pull Docker Image from gitlab and run ML Python scripts
+2. Apply Machine Learning jobs, where it will pull Docker Image from gitlab and run ML Python scripts
     
     Linear Regression:
     ```bash 
@@ -27,20 +30,20 @@
     ```bash 
     kubectl apply -f random-forest-job.yaml
     ```
-4. Verify Pods and Jobs status
+3. Verify Pods and Jobs status
    ```bash 
     kubectl get pods
    ```
    ```bash 
     kubectl get jobs
    ```
-   Wait until everything have status COMPLETE
+   Wait until everything have the status COMPLETE
 
-5. View result through pod logs
+4. View result through pod logs
    ```bash 
     kubectl logs <sknxt5-pod-name>
    ```
-6. View saved best models on persistent storage
+5. View saved best models on persistent storage
    Create a temporary pod to view persistent storage
    ```bash
     kubectl apply -f pod_pvc.yml
@@ -60,7 +63,7 @@
     ls -la
     exit
    ```
-7. Clean up resources
+6. Clean up resources
    Delete temporary persistent storage pod
    ```bash
     kubectl delete -f pod_pvc.yml

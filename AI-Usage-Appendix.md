@@ -29,7 +29,7 @@ List each tool you used and how you worked with it. Add rows as needed.
 
 | Tool / Platform | Workflow type | Used for |
 |---|---|---|
-| *ChatGPT* | *chat* | *debugging, concept explanation* |
+| *ChatGPT* | *chat* | *learning new techniques* |
 | *ChatGPT* | *chat* | *folder structure generating* |
 | *ChatGPT* | *chat* | *generate documentation templates*|
 
@@ -46,9 +46,9 @@ Write **2-3 short paragraphs** (about 150-300 words total) in your own words. Do
 3. **What you learned.** How did AI help or hinder your understanding of the material? Would you use it differently next time?
 
 ```
-I used AI to help debug errors and explain concepts in my code. I used it to generate the folder structure in the README.md file. I also used it to generate a documentation template for the SETUP.md and CLOUDSETUP.md files. For debugging, I paste my errors into ChatGPT and asked why did I get this error, what does it mean. For folder structure generation, I delegate the task to ChatGPT by taking a screenshot of the structure of my project folder and uploading it to ChatGPT and asked it to generate the folder structure of my project. To generate a documentation template, I ask ChatGPT a broad question of how to write this file. 
+I used AI to help me learn how to do something. I used it to generate the folder structure in the README.md file. I also used it to generate a documentation template for the SETUP.md and CLOUDSETUP.md files. For learning, I type into ChatGPT and ask how I do this, like how I can link to another file in Markdown. For folder structure generation, I delegate the task to ChatGPT by taking a screenshot of the structure of my project folder and uploading it to ChatGPT and asking it to generate the folder structure of my project. To generate a documentation template, I ask ChatGPT a broad question about how to write this file. 
 
-For all of the tasks, I check the output by compare with it with my knowledge, and search online if encouter something I am not familiar with. In most cases, I modified output to fit my project needs. Some I just looks at the output for ideas and wrote the answers myself. 
+For all of the tasks, I check the output by comparing it with my knowledge, and search online if I encounter something I am not familiar with. I modified the outputs and corrected it to fit my project needs. Often I just looks at the output for how-to ideas and wrote the answers myself. 
 
 All in all, AI helped me increase my understanding of the material by giving me more time to think about my answer since it pointed me in the right direction so I don’t have to waste time figuring everything out from scratch.
 ```
